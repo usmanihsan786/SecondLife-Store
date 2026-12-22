@@ -8,19 +8,19 @@ import { getProducts } from "@/lib/catalog";
 export const metadata: Metadata = {
   // Search Console (Oct 2026): bed searches use "for sale", the city and the size ("used double bed for sale in dubai").
   title: "Used IKEA Beds for Sale in Dubai & UAE, with Mattress",
-  description: "Second-hand IKEA MALM, BRIMNES and HEMNES beds for sale in Dubai and the UAE, each with an IKEA mattress. Single, double, queen and king, with real photos.",
+  description: "Second-hand IKEA beds for sale in Dubai and across the UAE: MALM, BRIMNES and ottoman storage beds with an IKEA mattress, single to king. UAE-wide delivery.",
   alternates: { canonical: "/beds" },
 };
 
 export default function BedsPage() {
   return (
     <CatalogPage
-      title="Used IKEA Beds with Mattress"
+      title="Used & Second-hand IKEA Beds with Mattress"
       intro={
         <p>
-          Genuine second-hand IKEA beds for sale, each sold together with an IKEA mattress: MALM, BRIMNES and HEMNES in
-          single, double, queen and king sizes, plus hydraulic ottoman storage beds, for customers in Dubai and across the
-          UAE. Pick a size and colour to see that bed.
+          Genuine second-hand beds for sale in Dubai and across the UAE, each sold together with an IKEA mattress: used
+          IKEA MALM and BRIMNES beds from single to king, plus hydraulic ottoman storage beds. We deliver to all seven
+          emirates. HEMNES beds are sold out at the moment. Pick a size and colour to see that bed.
         </p>
       }
       breadcrumb={[{ name: "Used IKEA Beds", path: "/beds" }]}
