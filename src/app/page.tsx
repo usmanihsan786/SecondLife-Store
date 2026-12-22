@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Faq } from "@/components/content/ContentBlocks";
 import { ConditionSection, GuideCards, OrderSteps, ShopByCategory, WhatsAppCta, WhyBuy } from "@/components/home/Sections";
 import { Hero } from "@/components/home/Hero";
+import { SizeChooser } from "@/components/home/SizeChooser";
 import { VariantCollection } from "@/components/home/VariantCollection";
 import { CustomerReviews } from "@/components/reviews/CustomerReviews";
 import { TrustBanner } from "@/components/sales/TrustBanner";
@@ -68,6 +69,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <SizeChooser />
       <ShopByCategory />
 
       {featured.length > 0 && (
