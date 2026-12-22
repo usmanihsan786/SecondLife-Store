@@ -7,15 +7,23 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { DesktopNav } from "./NavLinks";
+import { OfferBar } from "./OfferBar";
+import { TrustRotator } from "./TrustRotator";
+
+/** True facts only: each one is confirmed by the owner and already stated elsewhere on the site. */
+const trustMessages = [
+  "Genuine used IKEA furniture · Independent reseller in the UAE",
+  "Delivery across all seven emirates",
+  "Every bed comes with an IKEA mattress",
+  "Ask on WhatsApp for prices and photos",
+];
 
 /** A thin strip of true, useful facts above the header. It scrolls away; the header below stays. */
 function UtilityBar() {
   return (
     <div className="bg-ink text-white/85">
       <Container className="flex h-9 items-center justify-center gap-6 text-[0.8125rem] sm:justify-between">
-        <p className="truncate">
-          Genuine used IKEA furniture<span className="hidden sm:inline"> · Independent reseller in the {siteConfig.serviceArea}</span>
-        </p>
+        <TrustRotator messages={trustMessages} />
         <div className="hidden items-center gap-5 sm:flex">
           <a href={`tel:${siteConfig.phoneLink}`} className="inline-flex min-h-9 items-center gap-1.5 transition-colors hover:text-white">
             <PhoneIcon size={14} />
@@ -33,6 +41,8 @@ function UtilityBar() {
 export function Header() {
   return (
     <>
+      {/* Shown only while a real offer in data/offers.ts is running; it checks the clock itself. */}
+      <OfferBar />
       <UtilityBar />
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/85">
         <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">

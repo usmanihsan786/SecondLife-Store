@@ -28,6 +28,7 @@ import { ProductGallery } from "./ProductGallery";
 import { ProductInquiry } from "./ProductInquiry";
 import { VariantSelector } from "./VariantSelector";
 import { VariantTiles } from "./VariantTiles";
+import { OfferNote } from "./OfferNote";
 
 const noopSubscribe = () => () => {};
 /** The phone header's height (h-16) plus a little room: content under it is out of sight. */
@@ -163,6 +164,7 @@ export function ProductDetail({ product }: { product: ResolvedProduct }) {
             {typeof rawPrice !== "number" && (
               <p className="mt-1 text-sm text-muted">Message us for the price of the exact size and colour you choose.</p>
             )}
+            <OfferNote productId={product.id} />
           </div>
 
           <div className="mt-7 border-t border-line pt-7">
