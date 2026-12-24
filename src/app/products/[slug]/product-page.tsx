@@ -22,14 +22,16 @@ export function productMetadata(product: ResolvedProduct, variant?: ResolvedVari
   // Link previews (WhatsApp, Facebook, X…) need full https:// addresses, so everything below is absolute.
   const canonical = absoluteUrl(productPath(product));
   const detail = variant ? [colorLabel(variant.color), variant.size ? sizes[variant.size].label : undefined].filter(Boolean).join(", ") : "";
-  const name = detail ? `${product.name} – ${detail}` : product.name;
+  // Share versions use the short name ("IKEA MALM Bed – Black, 180 × 200 cm") so the title stays under ~60 characters.
+  const name = detail ? `${product.shortName ?? product.name} – ${detail}` : product.name;
   const shareTitle = `${name} | ${siteConfig.name}`;
   const shareDescription = variant
     ? `${product.shortDescription} ${variant.availability === "available" ? "Available now." : "Sold out: ask us for something similar."}`
     : product.shortDescription;
   const image = variant ? variantPreviewImage(variant) : previewImage(product);
   return {
-    title: variant ? name : (product.seoTitle ?? `${product.name}${singleSize}`),
+    // A share version whose title would pass ~70 characters with " | IKEA Used Furniture" leaves the suffix out.
+    title: variant ? (shareTitle.length <= 70 ? name : { absolute: name }) : (product.seoTitle ?? `${product.name}${singleSize}`),
     description: `${product.shortDescription} ${product.condition}. Ask us on WhatsApp about availability in the UAE.`,
     alternates: { canonical },
     openGraph: {
